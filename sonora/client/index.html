@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101a"><meta name="description" content="SONORA music experience">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>SONORA — Music, in motion</title>
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">S</span> SONORA</a>
+  <p class="eyebrow">MENU</p>
+  <button class="nav active" data-view="discover">✦ <span>Discover</span></button>
+  <button class="nav" data-view="library">▤ <span>Your Library</span></button>
+  <button class="nav" data-view="playlists">▧ <span>Playlists</span></button>
+  <div class="sidebar-bottom"><span class="live-dot"></span> API CONNECTION <small id="api-status">Connecting…</small></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="mobile-brand">SONORA ✦</div><div class="search-wrap">⌕ <input id="search" placeholder="Search songs, artists…" aria-label="Search songs"></div><div class="avatar">A</div></header>
+  <section class="hero">
+   <div class="hero-copy"><span class="tag">✦ YOUR SOUND, REIMAGINED</span><h1>Music in<br><em>every moment.</em></h1><p>Find your next favorite. Build your own universe of sound.</p><button class="primary" id="explore-btn">Explore music <span>↗</span></button></div>
+   <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="disc"><div class="disc-center">S</div></div><span class="sticker sticker-yellow">NEW<br>WAVES</span><span class="sticker sticker-red">FEEL<br>MORE ♥</span><span class="sticker sticker-blue">SONORA<br>SELECT</span></div>
+  </section>
+  <section class="section-head"><div><span class="eyebrow">MADE FOR YOUR MOMENT</span><h2 id="section-title">Featured tracks</h2></div><span class="section-note" id="track-count">CURATED FOR YOU</span></section>
+  <div id="track-grid" class="track-grid"><div class="loading">Loading your sound…</div></div>
+  <section class="section-head playlist-head"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Made by you</h2></div><button class="text-button" id="create-playlist">＋ New playlist</button></section>
+  <div id="playlist-list" class="playlist-list"><span class="muted">Create your first playlist.</span></div>
+ </main>
+</div>
+<footer class="player">
+ <div class="now-playing"><div class="mini-cover" id="mini-cover">♪</div><div><strong id="now-title">Choose a track</strong><small id="now-artist">SONORA PLAYER</small></div></div>
+ <div class="controls"><div class="control-buttons"><button id="prev" aria-label="Previous">◀|</button><button class="play-button" id="play" aria-label="Play">▶</button><button id="next" aria-label="Next">|▶</button></div><div class="timeline"><span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div></div>
+ <div class="volume">♫ <input id="volume" type="range" min="0" max="100" value="70"></div>
+</footer>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
