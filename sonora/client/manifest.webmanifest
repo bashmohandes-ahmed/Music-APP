@@ -1,1 +1,17 @@
-{"name":"SONORA Music","short_name":"SONORA","start_url":"./","display":"standalone","background_color":"#11101a","theme_color":"#11101a","description":"Music in every moment"}
+{
+  "name": "SONORA Music",
+  "short_name": "SONORA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171210",
+  "theme_color": "#171210",
+  "description": "Music in every moment",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
