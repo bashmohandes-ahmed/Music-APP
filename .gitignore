@@ -1,0 +1,12 @@
+# Build output
+**/target/
+**/build/
+*.class
+*.jar
+*.log
+
+# Local / OS
+.DS_Store
+.idea/
+*.iml
+.vscode/

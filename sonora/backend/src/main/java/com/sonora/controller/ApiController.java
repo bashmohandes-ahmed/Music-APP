@@ -31,15 +31,15 @@ public class ApiController {
   if(!songs.existsById(songId)) throw new NoSuchElementException("Song not found");
   p.addSong(songId); return playlists.save(p);
  }
- record ListenRequest(@NotBlank String songId,@NotBlank String userId,@Min(0) @Max(86400) int durationSeconds){}
+ record ListenRequest(@NotBlank @Size(max=64) String songId,@NotBlank @Size(max=64) String userId,@Min(0) @Max(86400) int durationSeconds){}
  @PostMapping("/events/listen") public ResponseEntity<ListeningEvent> listen(@Valid @RequestBody ListenRequest body){
   Song s=songs.findById(body.songId()).orElseThrow(()->new NoSuchElementException("Song not found"));
-  return ResponseEntity.status(HttpStatus.CREATED).body(events.save(new ListeningEvent(s.getId(),s.getTitle(),body.userId(),body.durationSeconds())));
+  return ResponseEntity.status(HttpStatus.CREATED).body(events.save(new ListeningEvent(s.getId(),s.getTitle(),body.userId().trim(),body.durationSeconds())));
  }
  @GetMapping("/analytics/summary") public Map<String,Object> summary(){
   var all=events.findAll();
   var top=all.stream().collect(Collectors.groupingBy(ListeningEvent::getSongTitle,Collectors.counting()))
-   .entrySet().stream().sorted(Map.Entry.<String,Long>comparingByValue().reversed()).limit(5)
+   .entrySet().stream().sorted(Map.Entry.<String,Long>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey())).limit(5)
    .map(e->Map.of("title",e.getKey(),"plays",e.getValue())).toList();
   return Map.of("totalPlays",all.size(),"uniqueListeners",all.stream().map(ListeningEvent::getUserId).distinct().count(),"topSongs",top);
  }
